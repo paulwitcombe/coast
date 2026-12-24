@@ -1,2 +1,9 @@
 __pycache__/
 *.pyc
+ios-app/DerivedData/
+ios-app/*.xcodeproj/xcuserdata/
+ios-app/*.xcodeproj/project.xcworkspace/xcuserdata/
+xcuserdata/
+*.xcuserstate
+.DS_Store
+
