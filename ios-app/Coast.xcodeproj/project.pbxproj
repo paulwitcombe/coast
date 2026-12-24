@@ -1,0 +1,598 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0A8126955FB9D83A7F32BC04 /* PlanningView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F3D5772E808B361722FFC04 /* PlanningView.swift */; };
+		10BF18633094EAEE034BD850 /* TideCurveBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCD81FDA0A6A5458DDDDEBC3 /* TideCurveBuilder.swift */; };
+		1CAF73F6EA799985CE31FE5D /* SpotsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBFDB11E668344B657F8FDAB /* SpotsView.swift */; };
+		1EF0BFF0E22B524CD45946B0 /* LightBandView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 429B2B66B904E8AEE7CD60C2 /* LightBandView.swift */; };
+		2661AEBF2E697BEBAD8BBF04 /* CoastCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EF764C9574306C1CC5C1E84 /* CoastCard.swift */; };
+		3547BB79D9B9443C14D63CF4 /* CurrentCompassView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0707BBEC71E9224F041ED79 /* CurrentCompassView.swift */; };
+		421468C4E537324202836826 /* Formatters.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2EC18B88A5307D5AAD4B47BE /* Formatters.swift */; };
+		4B40327F8C8B5EBD08711EA6 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B43536353AE4B4219E5B781F /* RootView.swift */; };
+		4B9887AF395EB43E3DECDBB5 /* HTTPClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A9841DFDC349D1D2F0CFD88 /* HTTPClient.swift */; };
+		4EC3EF37D6C02D2EF40E0936 /* CoastApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63A9C5BF0EBE47EAC75733E7 /* CoastApp.swift */; };
+		6043DD7415B7261CEA02C271 /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADB173AA9D8ECB336B2E089E /* KeychainStore.swift */; };
+		66644602963AB2683996F6A5 /* SampleData.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB451C02E5DD5869540DA1C9 /* SampleData.swift */; };
+		6A27D170668627215ECADF9E /* TemperatureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94571E2AD7065244EFC4498E /* TemperatureTests.swift */; };
+		757AAD1F3FFD910E9D6041CD /* LocationSearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE8ACDCDECE0DE0BC72F39D4 /* LocationSearchView.swift */; };
+		759E5B323C78A1E900869CEB /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFA1306393DC8FE1C20081A0 /* Models.swift */; };
+		83533B99D35602EB1009768A /* ConditionsMatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6319B245F0BC288991FD90E9 /* ConditionsMatcher.swift */; };
+		8423BD31E5B41A2B0789678F /* CoastStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AA0192BB906D6E4A309ACB7 /* CoastStore.swift */; };
+		89EE5A1428991D128E2B98BC /* ConditionsMatcherTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2DD12D51F7B7C80C0D47EE2 /* ConditionsMatcherTests.swift */; };
+		8BAB8D1A478D1F99E56B3E07 /* OpenMeteoClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9900DCD73F7FEFE7EC71849 /* OpenMeteoClient.swift */; };
+		9FB06462CEDD635E1EE7ECAC /* SolarCalculatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AB2E24DEB4443CD039A2B95 /* SolarCalculatorTests.swift */; };
+		A196AD3267FD5571C798DDCF /* CoastMath.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCFEC199B6DE1F052B50C9CD /* CoastMath.swift */; };
+		A3712585E78C11312A5E6164 /* TideCurveView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0661878612AA405234F303E2 /* TideCurveView.swift */; };
+		AA2D6A1D0FBF473D2FA6BD5B /* CoastTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 745639AEF7F8AC46C36AE6E2 /* CoastTheme.swift */; };
+		AD5908584848CE85F1A37512 /* PreferencesStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A846A1D323CF055A1E13190F /* PreferencesStore.swift */; };
+		C4277365168223996293E1A2 /* SolarCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = F67870FE100B0117A4BD83F4 /* SolarCalculator.swift */; };
+		D349FA598CCB91F3C3EAEA3B /* TideCurveTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45A0506A7DD647DEFA3C745B /* TideCurveTests.swift */; };
+		E453E67F8EEFFC36AA176824 /* LiveBeachView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEB5D7AE248B564BEAF69F37 /* LiveBeachView.swift */; };
+		E4FEE8AB5D736BB85389CE39 /* TideProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14F147CBCB1AE39465A49CEC /* TideProvider.swift */; };
+		EDE8589BBF5003623506857A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9C9ABEE64FF5D1A2B8D729BB /* Assets.xcassets */; };
+		F7DA4DE43F3AFF6DBD24210C /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B21513126C85866B3D5A8FEA /* SettingsView.swift */; };
+		FD51DB3039FD31A49712527F /* Temperatures.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3773E1E1F36675F53E60527 /* Temperatures.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		60C4C297F1F58A08C9468508 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1BF3A8548E14515333D43985 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C427245E03F27B4120BF8567;
+			remoteInfo = Coast;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0661878612AA405234F303E2 /* TideCurveView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TideCurveView.swift; sourceTree = "<group>"; };
+		14F147CBCB1AE39465A49CEC /* TideProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TideProvider.swift; sourceTree = "<group>"; };
+		18AA02C775E5B764A9360A11 /* Coast.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Coast.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		2EC18B88A5307D5AAD4B47BE /* Formatters.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Formatters.swift; sourceTree = "<group>"; };
+		3A9841DFDC349D1D2F0CFD88 /* HTTPClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTTPClient.swift; sourceTree = "<group>"; };
+		429B2B66B904E8AEE7CD60C2 /* LightBandView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LightBandView.swift; sourceTree = "<group>"; };
+		45A0506A7DD647DEFA3C745B /* TideCurveTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TideCurveTests.swift; sourceTree = "<group>"; };
+		4EF764C9574306C1CC5C1E84 /* CoastCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoastCard.swift; sourceTree = "<group>"; };
+		5AA0192BB906D6E4A309ACB7 /* CoastStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoastStore.swift; sourceTree = "<group>"; };
+		6319B245F0BC288991FD90E9 /* ConditionsMatcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConditionsMatcher.swift; sourceTree = "<group>"; };
+		63A9C5BF0EBE47EAC75733E7 /* CoastApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoastApp.swift; sourceTree = "<group>"; };
+		6ADD6B1A7636CACA71B85D14 /* CoastTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = CoastTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		745639AEF7F8AC46C36AE6E2 /* CoastTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoastTheme.swift; sourceTree = "<group>"; };
+		7AB2E24DEB4443CD039A2B95 /* SolarCalculatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SolarCalculatorTests.swift; sourceTree = "<group>"; };
+		94571E2AD7065244EFC4498E /* TemperatureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemperatureTests.swift; sourceTree = "<group>"; };
+		9C9ABEE64FF5D1A2B8D729BB /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		9F3D5772E808B361722FFC04 /* PlanningView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanningView.swift; sourceTree = "<group>"; };
+		A2DD12D51F7B7C80C0D47EE2 /* ConditionsMatcherTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConditionsMatcherTests.swift; sourceTree = "<group>"; };
+		A846A1D323CF055A1E13190F /* PreferencesStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreferencesStore.swift; sourceTree = "<group>"; };
+		ADB173AA9D8ECB336B2E089E /* KeychainStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainStore.swift; sourceTree = "<group>"; };
+		B0707BBEC71E9224F041ED79 /* CurrentCompassView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CurrentCompassView.swift; sourceTree = "<group>"; };
+		B21513126C85866B3D5A8FEA /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		B3773E1E1F36675F53E60527 /* Temperatures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Temperatures.swift; sourceTree = "<group>"; };
+		B43536353AE4B4219E5B781F /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		C9900DCD73F7FEFE7EC71849 /* OpenMeteoClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenMeteoClient.swift; sourceTree = "<group>"; };
+		CFA1306393DC8FE1C20081A0 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		DB451C02E5DD5869540DA1C9 /* SampleData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleData.swift; sourceTree = "<group>"; };
+		DBFDB11E668344B657F8FDAB /* SpotsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpotsView.swift; sourceTree = "<group>"; };
+		DCD81FDA0A6A5458DDDDEBC3 /* TideCurveBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TideCurveBuilder.swift; sourceTree = "<group>"; };
+		DCFEC199B6DE1F052B50C9CD /* CoastMath.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoastMath.swift; sourceTree = "<group>"; };
+		DEB5D7AE248B564BEAF69F37 /* LiveBeachView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveBeachView.swift; sourceTree = "<group>"; };
+		EE8ACDCDECE0DE0BC72F39D4 /* LocationSearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationSearchView.swift; sourceTree = "<group>"; };
+		F67870FE100B0117A4BD83F4 /* SolarCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SolarCalculator.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		0F1B9D4CCB9BC6AF6F687B64 /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				3A9841DFDC349D1D2F0CFD88 /* HTTPClient.swift */,
+				ADB173AA9D8ECB336B2E089E /* KeychainStore.swift */,
+				C9900DCD73F7FEFE7EC71849 /* OpenMeteoClient.swift */,
+				A846A1D323CF055A1E13190F /* PreferencesStore.swift */,
+				14F147CBCB1AE39465A49CEC /* TideProvider.swift */,
+			);
+			path = Data;
+			sourceTree = "<group>";
+		};
+		2165B9E656AEE3E1265282F3 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				4EF764C9574306C1CC5C1E84 /* CoastCard.swift */,
+				B0707BBEC71E9224F041ED79 /* CurrentCompassView.swift */,
+				429B2B66B904E8AEE7CD60C2 /* LightBandView.swift */,
+				0661878612AA405234F303E2 /* TideCurveView.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		3513121ED76D26C7F3953A88 /* Preview */ = {
+			isa = PBXGroup;
+			children = (
+				DB451C02E5DD5869540DA1C9 /* SampleData.swift */,
+			);
+			path = Preview;
+			sourceTree = "<group>";
+		};
+		4C023EE35D8F102B2A5276A7 /* Domain */ = {
+			isa = PBXGroup;
+			children = (
+				DCFEC199B6DE1F052B50C9CD /* CoastMath.swift */,
+				6319B245F0BC288991FD90E9 /* ConditionsMatcher.swift */,
+				CFA1306393DC8FE1C20081A0 /* Models.swift */,
+				F67870FE100B0117A4BD83F4 /* SolarCalculator.swift */,
+				B3773E1E1F36675F53E60527 /* Temperatures.swift */,
+				DCD81FDA0A6A5458DDDDEBC3 /* TideCurveBuilder.swift */,
+			);
+			path = Domain;
+			sourceTree = "<group>";
+		};
+		65AE6EDA0A1397767CBEC48D /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				2EC18B88A5307D5AAD4B47BE /* Formatters.swift */,
+				DEB5D7AE248B564BEAF69F37 /* LiveBeachView.swift */,
+				EE8ACDCDECE0DE0BC72F39D4 /* LocationSearchView.swift */,
+				9F3D5772E808B361722FFC04 /* PlanningView.swift */,
+				B43536353AE4B4219E5B781F /* RootView.swift */,
+				B21513126C85866B3D5A8FEA /* SettingsView.swift */,
+				DBFDB11E668344B657F8FDAB /* SpotsView.swift */,
+				2165B9E656AEE3E1265282F3 /* Components */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		94050C45674F7EAB22B2FE18 = {
+			isa = PBXGroup;
+			children = (
+				F9AF4C67AFD649DD3B265F36 /* Coast */,
+				F5CE8A3C707AA00DEB75323B /* CoastTests */,
+				A90B45218D796C2EAEBD9096 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A90B45218D796C2EAEBD9096 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				18AA02C775E5B764A9360A11 /* Coast.app */,
+				6ADD6B1A7636CACA71B85D14 /* CoastTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		D972BE9F30A6BE3611BF1934 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				63A9C5BF0EBE47EAC75733E7 /* CoastApp.swift */,
+				5AA0192BB906D6E4A309ACB7 /* CoastStore.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		E6EF786E47AC9FF9A13C69EC /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				745639AEF7F8AC46C36AE6E2 /* CoastTheme.swift */,
+			);
+			path = Theme;
+			sourceTree = "<group>";
+		};
+		F5CE8A3C707AA00DEB75323B /* CoastTests */ = {
+			isa = PBXGroup;
+			children = (
+				A2DD12D51F7B7C80C0D47EE2 /* ConditionsMatcherTests.swift */,
+				7AB2E24DEB4443CD039A2B95 /* SolarCalculatorTests.swift */,
+				94571E2AD7065244EFC4498E /* TemperatureTests.swift */,
+				45A0506A7DD647DEFA3C745B /* TideCurveTests.swift */,
+			);
+			path = CoastTests;
+			sourceTree = "<group>";
+		};
+		F9AF4C67AFD649DD3B265F36 /* Coast */ = {
+			isa = PBXGroup;
+			children = (
+				9C9ABEE64FF5D1A2B8D729BB /* Assets.xcassets */,
+				D972BE9F30A6BE3611BF1934 /* App */,
+				0F1B9D4CCB9BC6AF6F687B64 /* Data */,
+				4C023EE35D8F102B2A5276A7 /* Domain */,
+				3513121ED76D26C7F3953A88 /* Preview */,
+				E6EF786E47AC9FF9A13C69EC /* Theme */,
+				65AE6EDA0A1397767CBEC48D /* Views */,
+			);
+			path = Coast;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		C427245E03F27B4120BF8567 /* Coast */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D5310CBF50A48957C81B61E7 /* Build configuration list for PBXNativeTarget "Coast" */;
+			buildPhases = (
+				FE5C5ECD6028103CA0ECEBA1 /* Sources */,
+				34010FB8F0283F5CFE42D632 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Coast;
+			packageProductDependencies = (
+			);
+			productName = Coast;
+			productReference = 18AA02C775E5B764A9360A11 /* Coast.app */;
+			productType = "com.apple.product-type.application";
+		};
+		F610DD05CDABCAC6648683D3 /* CoastTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = EC247355DF5D8D8CE5BE1B9C /* Build configuration list for PBXNativeTarget "CoastTests" */;
+			buildPhases = (
+				D4F883AFE8A3BC3022C9A21B /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				FE87C0D5500F8E88A4EF4AA3 /* PBXTargetDependency */,
+			);
+			name = CoastTests;
+			packageProductDependencies = (
+			);
+			productName = CoastTests;
+			productReference = 6ADD6B1A7636CACA71B85D14 /* CoastTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		1BF3A8548E14515333D43985 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					C427245E03F27B4120BF8567 = {
+						DevelopmentTeam = "";
+					};
+					F610DD05CDABCAC6648683D3 = {
+						DevelopmentTeam = "";
+					};
+				};
+			};
+			buildConfigurationList = EAB156E909F2F9D44B971F08 /* Build configuration list for PBXProject "Coast" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 94050C45674F7EAB22B2FE18;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = A90B45218D796C2EAEBD9096 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				C427245E03F27B4120BF8567 /* Coast */,
+				F610DD05CDABCAC6648683D3 /* CoastTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		34010FB8F0283F5CFE42D632 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EDE8589BBF5003623506857A /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		D4F883AFE8A3BC3022C9A21B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				89EE5A1428991D128E2B98BC /* ConditionsMatcherTests.swift in Sources */,
+				9FB06462CEDD635E1EE7ECAC /* SolarCalculatorTests.swift in Sources */,
+				6A27D170668627215ECADF9E /* TemperatureTests.swift in Sources */,
+				D349FA598CCB91F3C3EAEA3B /* TideCurveTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FE5C5ECD6028103CA0ECEBA1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4EC3EF37D6C02D2EF40E0936 /* CoastApp.swift in Sources */,
+				2661AEBF2E697BEBAD8BBF04 /* CoastCard.swift in Sources */,
+				A196AD3267FD5571C798DDCF /* CoastMath.swift in Sources */,
+				8423BD31E5B41A2B0789678F /* CoastStore.swift in Sources */,
+				AA2D6A1D0FBF473D2FA6BD5B /* CoastTheme.swift in Sources */,
+				83533B99D35602EB1009768A /* ConditionsMatcher.swift in Sources */,
+				3547BB79D9B9443C14D63CF4 /* CurrentCompassView.swift in Sources */,
+				421468C4E537324202836826 /* Formatters.swift in Sources */,
+				4B9887AF395EB43E3DECDBB5 /* HTTPClient.swift in Sources */,
+				6043DD7415B7261CEA02C271 /* KeychainStore.swift in Sources */,
+				1EF0BFF0E22B524CD45946B0 /* LightBandView.swift in Sources */,
+				E453E67F8EEFFC36AA176824 /* LiveBeachView.swift in Sources */,
+				757AAD1F3FFD910E9D6041CD /* LocationSearchView.swift in Sources */,
+				759E5B323C78A1E900869CEB /* Models.swift in Sources */,
+				8BAB8D1A478D1F99E56B3E07 /* OpenMeteoClient.swift in Sources */,
+				0A8126955FB9D83A7F32BC04 /* PlanningView.swift in Sources */,
+				AD5908584848CE85F1A37512 /* PreferencesStore.swift in Sources */,
+				4B40327F8C8B5EBD08711EA6 /* RootView.swift in Sources */,
+				66644602963AB2683996F6A5 /* SampleData.swift in Sources */,
+				F7DA4DE43F3AFF6DBD24210C /* SettingsView.swift in Sources */,
+				C4277365168223996293E1A2 /* SolarCalculator.swift in Sources */,
+				1CAF73F6EA799985CE31FE5D /* SpotsView.swift in Sources */,
+				FD51DB3039FD31A49712527F /* Temperatures.swift in Sources */,
+				10BF18633094EAEE034BD850 /* TideCurveBuilder.swift in Sources */,
+				A3712585E78C11312A5E6164 /* TideCurveView.swift in Sources */,
+				E4FEE8AB5D736BB85389CE39 /* TideProvider.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		FE87C0D5500F8E88A4EF4AA3 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C427245E03F27B4120BF8567 /* Coast */;
+			targetProxy = 60C4C297F1F58A08C9468508 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		1A6CB14F4B35B84FCA243BD3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGNING_ALLOWED = YES;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "-";
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		22EB44EA64A8B94BBDC76EAF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = uk.coast.app.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Coast.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Coast";
+			};
+			name = Debug;
+		};
+		2366885FA1DF7FF2E76F4B39 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = uk.coast.app.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Coast.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Coast";
+			};
+			name = Release;
+		};
+		970733E7A54166DFB62929B0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGNING_ALLOWED = YES;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "-";
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		BB2B427D6E36060F93E6B5B5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Coast;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.weather";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = uk.coast.app;
+				PRODUCT_NAME = Coast;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		E2D988608460017DD85CE6B2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Coast;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.weather";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = uk.coast.app;
+				PRODUCT_NAME = Coast;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		D5310CBF50A48957C81B61E7 /* Build configuration list for PBXNativeTarget "Coast" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E2D988608460017DD85CE6B2 /* Debug */,
+				BB2B427D6E36060F93E6B5B5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		EAB156E909F2F9D44B971F08 /* Build configuration list for PBXProject "Coast" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				970733E7A54166DFB62929B0 /* Debug */,
+				1A6CB14F4B35B84FCA243BD3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		EC247355DF5D8D8CE5BE1B9C /* Build configuration list for PBXNativeTarget "CoastTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				22EB44EA64A8B94BBDC76EAF /* Debug */,
+				2366885FA1DF7FF2E76F4B39 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 1BF3A8548E14515333D43985 /* Project object */;
+}
