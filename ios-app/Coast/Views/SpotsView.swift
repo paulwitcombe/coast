@@ -8,7 +8,7 @@ struct SpotsView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    Text("Saved spots keep facing, tide and notes so Coast can flag when those conditions line up.")
+                    Text("Saved spots keep facing, tide and notes so Coast/Field can flag when those conditions line up.")
                         .font(.coastMono(.caption))
                         .foregroundStyle(CoastTheme.muted)
                     ForEach(store.preferences.spots) { spot in
@@ -45,6 +45,10 @@ struct SpotsView: View {
             .background(CoastTheme.background.ignoresSafeArea())
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button(store.monochrome ? "Colour" : "B&W") { store.setMonochrome(!store.monochrome) }
+                        .font(.coastMono(.caption, weight: .bold))
+                }
                 ToolbarItem(placement: .principal) {
                     Text("SPOTS & RULES")
                         .font(.coastMono(.headline, weight: .bold))
@@ -99,6 +103,13 @@ struct RuleEditorRow: View {
                     stepper("Max wind", value: windBinding, range: 0...40, suffix: " mph")
                 case .facingAlignment:
                     stepper("Tolerance", value: facingBinding, range: 5...60, suffix: "°")
+                case .stormPhase:
+                    Picker("Phase", selection: stormBinding) {
+                        ForEach(StormPhase.allCases) { phase in
+                            Text(phase.title).tag(phase)
+                        }
+                    }
+                    .pickerStyle(.menu)
                 case .goldenHour, .blueHour:
                     EmptyView()
                 }
@@ -157,6 +168,14 @@ struct RuleEditorRow: View {
         Binding(get: { rule.facingToleranceDegrees ?? 25 }, set: { value in
             var next = rule
             next.facingToleranceDegrees = value
+            store.updateRule(next)
+        })
+    }
+
+    private var stormBinding: Binding<StormPhase> {
+        Binding(get: { rule.stormPhase ?? .clearing }, set: { value in
+            var next = rule
+            next.stormPhase = value
             store.updateRule(next)
         })
     }

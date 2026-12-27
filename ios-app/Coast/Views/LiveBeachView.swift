@@ -10,11 +10,14 @@ struct LiveBeachView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     locationHeader
-                    currentBlock
-                    tideBlock
+                    if store.siteKind == .coastal {
+                        currentBlock
+                        tideBlock
+                    }
                     lightBlock
                     temperaturesBlock
                     weatherBlock
+                    stormBlock
                     notes
                 }
                 .padding(16)
@@ -23,8 +26,12 @@ struct LiveBeachView: View {
             .background(CoastTheme.background.ignoresSafeArea())
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button(store.monochrome ? "Colour" : "B&W") { store.setMonochrome(!store.monochrome) }
+                        .font(.coastMono(.caption, weight: .bold))
+                }
                 ToolbarItem(placement: .principal) {
-                    Text("ON THE BEACH")
+                    Text(store.siteKind.liveTitle)
                         .font(.coastMono(.headline, weight: .bold))
                         .foregroundStyle(CoastTheme.sea)
                 }
@@ -46,16 +53,29 @@ struct LiveBeachView: View {
 
     private var locationHeader: some View {
         VStack(alignment: .leading, spacing: 6) {
-            CoastLabel(text: "COAST")
+            CoastLabel(text: "COAST/FIELD")
             Text(store.location.label)
                 .font(.coastMono(.footnote))
                 .foregroundStyle(CoastTheme.muted)
             HStack(spacing: 12) {
-                Text("★ Saved")
+                Text(store.preferences.useCurrentLocation ? "◎ Current" : "★ Saved")
                 Button("Change location") { showSearch = true }
+                Button(store.preferences.useCurrentLocation ? "Saved spots" : "Current location") {
+                    store.setUseCurrentLocation(!store.preferences.useCurrentLocation)
+                }
             }
             .font(.coastMono(.caption, weight: .semibold))
             .foregroundStyle(CoastTheme.accent)
+            if let locationMessage = store.locationMessage {
+                Text(locationMessage)
+                    .font(.coastMono(.caption2))
+                    .foregroundStyle(CoastTheme.gold)
+            }
+            if store.siteKind == .inland {
+                Text("Inland location · light and weather only")
+                    .font(.coastMono(.caption2))
+                    .foregroundStyle(CoastTheme.muted)
+            }
         }
     }
 
@@ -141,9 +161,12 @@ struct LiveBeachView: View {
                     Text("\(CoastMath.bearing(position.azimuth)) \(Int(position.azimuth.rounded()))°")
                         .font(.coastMono(size: 22, weight: .bold))
                         .foregroundStyle(CoastTheme.foreground)
-                    Text("Azimuth")
-                        .font(.coastMono(.caption2))
-                        .foregroundStyle(CoastTheme.muted)
+                    HStack(spacing: 6) {
+                        Text("Azimuth")
+                        ExplainerButton(term: .azimuth)
+                    }
+                    .font(.coastMono(.caption2))
+                    .foregroundStyle(CoastTheme.muted)
                 }
             }
             LightBandView(day: solar, now: now, zone: store.location.timeZone)
@@ -164,14 +187,21 @@ struct LiveBeachView: View {
         let readings = store.temperatures
         return CoastCard(title: "TEMPERATURES") {
             HStack {
-                tempCell("SEA", readings.sea)
+                if store.siteKind == .coastal {
+                    tempCell("SEA", readings.sea)
+                }
                 tempCell("AIR", readings.air)
             }
             HStack {
                 tempCell("FEELS LIKE", readings.feels)
-                tempCell("WIND CHILL", readings.windChill)
+                HStack {
+                    tempCell("WIND CHILL", readings.windChill)
+                    ExplainerButton(term: .windChill)
+                }
             }
-            Text("Sea is an offshore model estimate and can differ at the beach. Wind chill is shown only at air ≤10°C with wind >3 mph.")
+            Text(store.siteKind == .coastal
+                 ? "Sea is an offshore model estimate and can differ at the beach. Wind chill is shown only at air ≤10°C with wind >3 mph."
+                 : "Wind chill is shown only at air ≤10°C with wind >3 mph.")
                 .font(.coastMono(.caption2))
                 .foregroundStyle(CoastTheme.muted)
         }
@@ -182,8 +212,39 @@ struct LiveBeachView: View {
             HStack(alignment: .top) {
                 weatherCell("WEATHER", store.unit.display(store.weather?.temperatureC), CoastMath.weatherSummary(store.weather?.weatherCode))
                 weatherCell("WIND", store.weather?.windMph.map { String(format: "%.1f mph", $0) } ?? "—", "From \(CoastMath.bearing(store.weather?.windDirection))")
-                weatherCell("WAVES", store.marine?.waveHeightM.map { String(format: "%.1f m", $0) } ?? "—", "Sea \(store.unit.display(store.marine?.seaTemperatureC))")
+                if store.siteKind == .coastal {
+                    weatherCell("WAVES", store.marine?.waveHeightM.map { String(format: "%.1f m", $0) } ?? "—", "Sea \(store.unit.display(store.marine?.seaTemperatureC))")
+                }
             }
+        }
+    }
+
+    private var stormBlock: some View {
+        let storm = store.storm
+        return CoastCard(title: "STORM") {
+            HStack {
+                Text(storm.phase.title)
+                    .font(.coastMono(.title3, weight: .bold))
+                    .foregroundStyle(storm.phase == .quiet ? CoastTheme.foreground : CoastTheme.gold)
+                Spacer()
+                ExplainerButton(term: .pressureTrend)
+            }
+            Text(storm.summary)
+                .font(.coastMono(.caption))
+                .foregroundStyle(CoastTheme.muted)
+            HStack {
+                stormCell("PRESSURE", storm.pressureHPa.map { String(format: "%.0f hPa", $0) } ?? "—", storm.pressureTrend.title, .pressure)
+                stormCell("GUSTS", storm.gustMph.map { String(format: "%.0f mph", $0) } ?? "—", storm.precipitationMm.map { String(format: "%.1f mm", $0) } ?? "Rain —", .gusts)
+                stormCell("CAPE", storm.cape.map { String(format: "%.0f", $0) } ?? "—", "J/kg", .cape)
+            }
+            HStack {
+                Text("Cloud L/M/H")
+                Spacer()
+                Text("\(percent(storm.cloudLow)) · \(percent(storm.cloudMid)) · \(percent(storm.cloudHigh))")
+                ExplainerButton(term: .cloudLayers)
+            }
+            .font(.coastMono(.caption))
+            .foregroundStyle(CoastTheme.muted)
         }
     }
 
@@ -194,7 +255,7 @@ struct LiveBeachView: View {
                     .font(.coastMono(.caption2))
                     .foregroundStyle(CoastTheme.muted)
             }
-            Text("Tides: ADMIRALTY / UKHO · Open-Meteo / DWD")
+            Text(store.siteKind == .coastal ? "Tides: ADMIRALTY / UKHO · Open-Meteo / DWD" : "Open-Meteo / DWD")
                 .font(.coastMono(.caption2))
                 .foregroundStyle(CoastTheme.accent)
         }
@@ -248,6 +309,29 @@ struct LiveBeachView: View {
     private func range(_ interval: DateInterval?) -> String {
         guard let interval else { return "—" }
         return "\(CoastFormat.clock(interval.start, zone: store.location.timeZone))–\(CoastFormat.clock(interval.end, zone: store.location.timeZone))"
+    }
+
+    private func stormCell(_ title: String, _ value: String, _ detail: String, _ term: TermExplainer) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack(spacing: 4) {
+                Text(title)
+                ExplainerButton(term: term)
+            }
+            .font(.coastMono(.caption2, weight: .semibold))
+            .foregroundStyle(CoastTheme.muted)
+            Text(value)
+                .font(.coastMono(.headline, weight: .bold))
+                .foregroundStyle(CoastTheme.foreground)
+            Text(detail)
+                .font(.coastMono(.caption2))
+                .foregroundStyle(CoastTheme.muted)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private func percent(_ value: Double?) -> String {
+        guard let value else { return "—" }
+        return String(format: "%.0f%%", value)
     }
 
     private func elevationColor(_ elevation: Double) -> Color {

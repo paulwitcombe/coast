@@ -7,12 +7,15 @@ enum ConditionsMatcher {
         tides: [TideEvent],
         hourly: [HourlyWeather],
         now: Date,
-        days: Int = 7
+        days: Int = 7,
+        coastalSpotIDs: Set<UUID>? = nil
     ) -> [PlanningWindow] {
         let enabled = rules.filter(\.enabled)
         guard !enabled.isEmpty else { return [] }
         var result: [PlanningWindow] = []
         for spot in spots {
+            let coastal = coastalSpotIDs?.contains(spot.id) ?? true
+            let spotRules = enabled.filter { coastal || $0.kind != .tideState }
             var calendar = Calendar(identifier: .gregorian)
             calendar.timeZone = spot.location.timeZone
             for offset in 0..<days {
@@ -31,20 +34,20 @@ enum ConditionsMatcher {
                 ]
                 for (light, interval) in candidates {
                     guard let interval, interval.end > now else { continue }
-                    if light == .goldenHour && !enabled.contains(where: { $0.kind == .goldenHour || $0.kind == .facingAlignment || $0.kind == .tideState || $0.kind == .cloudCover || $0.kind == .wind }) {
+                    if light == .goldenHour && !spotRules.contains(where: { $0.kind == .goldenHour || $0.kind == .facingAlignment || $0.kind == .tideState || $0.kind == .cloudCover || $0.kind == .wind || $0.kind == .stormPhase }) {
                         continue
                     }
-                    if light == .blueHour && !enabled.contains(where: { $0.kind == .blueHour }) {
+                    if light == .blueHour && !spotRules.contains(where: { $0.kind == .blueHour }) {
                         continue
                     }
                     let midpoint = interval.start.addingTimeInterval(interval.duration / 2)
                     let window = evaluate(
                         spot: spot,
-                        rules: enabled,
+                        rules: spotRules,
                         light: light,
                         interval: interval,
                         at: midpoint,
-                        tides: tides,
+                        tides: coastal ? tides : [],
                         hourly: hourly
                     )
                     result.append(window)
@@ -71,8 +74,9 @@ enum ConditionsMatcher {
         let tideHeight = TideCurveBuilder.height(at: time, events: tides)
         let sun = SolarCalculator.position(at: time, latitude: spot.location.latitude, longitude: spot.location.longitude)
         let weather = nearestHour(hourly, to: time)
+        let storm = StormOutlook.snapshot(now: nil, hourly: hourly, at: time)
         let checks = rules.filter(\.enabled).map { rule in
-            check(rule: rule, spot: spot, light: light, interval: interval, tideState: tideState, sun: sun, weather: weather)
+            check(rule: rule, spot: spot, light: light, interval: interval, tideState: tideState, sun: sun, weather: weather, storm: storm)
         }
         let stamp = ISO8601DateFormatter().string(from: interval.start)
         return PlanningWindow(
@@ -86,7 +90,8 @@ enum ConditionsMatcher {
             tideState: tideState,
             sunAzimuth: sun.azimuth,
             cloudCover: weather?.cloudCover,
-            windMph: weather?.windMph
+            windMph: weather?.windMph,
+            stormPhase: storm.phase
         )
     }
 
@@ -97,7 +102,8 @@ enum ConditionsMatcher {
         interval: DateInterval,
         tideState: TideState?,
         sun: SolarPosition,
-        weather: HourlyWeather?
+        weather: HourlyWeather?,
+        storm: StormSnapshot? = nil
     ) -> ConditionCheck {
         switch rule.kind {
         case .tideState:
@@ -135,6 +141,10 @@ enum ConditionsMatcher {
                 linedUp: delta <= tolerance,
                 detail: String(format: "Sun %@ · %.0f° off", CoastMath.bearing(sun.azimuth), delta)
             )
+        case .stormPhase:
+            let wanted = rule.stormPhase ?? .clearing
+            let actual = storm?.phase ?? .quiet
+            return ConditionCheck(kind: .stormPhase, linedUp: actual == wanted, detail: actual.title)
         }
     }
 

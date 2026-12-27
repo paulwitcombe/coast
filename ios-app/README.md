@@ -1,6 +1,8 @@
-# Coast for iPhone
+# Coast/Field for iPhone
 
-Native SwiftUI app for Coast. Session 1 brings the Omarchy / Scriptable coastal panel onto iPhone and adds a photographer planning view.
+Native SwiftUI app for Coast. The user-facing name is Coast/Field. Session 1 brought the coastal panel and weekly planning view onto iPhone. Session 2 adds black-and-white display, current location, inland spots, storm data, weekend notifications and term explainers.
+
+Design decisions are recorded in `docs/design-spec.md`.
 
 The existing Omarchy plugin and Scriptable `ios/` files are unchanged.
 

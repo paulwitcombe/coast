@@ -12,7 +12,7 @@ final class ConditionsMatcherTests: XCTestCase {
             TideEvent(time: mid, kind: .low, height: 0.6),
             TideEvent(time: start.addingTimeInterval(6 * 3600), kind: .high, height: 2.0)
         ]
-        let hourly = [HourlyWeather(time: mid, temperatureC: 8, windMph: 10, cloudCover: 45, weatherCode: 2)]
+        let hourly = [HourlyWeather(time: mid, temperatureC: 8, windMph: 10, cloudCover: 45, weatherCode: 2, pressureHPa: 1018, gustMph: 14, precipitationMm: 0, cape: 20, cloudLow: 20, cloudMid: 30, cloudHigh: 40)]
         let rules = ConditionsRule.defaults()
         let window = ConditionsMatcher.evaluate(
             spot: spot,

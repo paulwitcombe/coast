@@ -29,7 +29,8 @@ struct PlanningView: View {
                                 .foregroundStyle(CoastTheme.foreground)
                         }
                     }
-                    Text("Windows are flagged when your own rules line up. Coast does not invent a condition score.")
+                    stormStrip
+                    Text("Windows are flagged when your own rules line up. Coast/Field does not invent a condition score.")
                         .font(.coastMono(.caption2))
                         .foregroundStyle(CoastTheme.muted)
                 }
@@ -39,13 +40,17 @@ struct PlanningView: View {
             .background(CoastTheme.background.ignoresSafeArea())
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button(store.monochrome ? "Colour" : "B&W") { store.setMonochrome(!store.monochrome) }
+                        .font(.coastMono(.caption, weight: .bold))
+                }
                 ToolbarItem(placement: .principal) {
-                    Text("COAST")
+                    Text("COAST/FIELD")
                         .font(.coastMono(.headline, weight: .bold))
                         .foregroundStyle(CoastTheme.sea)
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("Beach") { showLive = true }
+                    Button(store.siteKind.liveTab) { showLive = true }
                         .font(.coastMono(.subheadline, weight: .semibold))
                         .foregroundStyle(CoastTheme.accent)
                 }
@@ -66,14 +71,58 @@ struct PlanningView: View {
             Text(store.location.label)
                 .font(.coastMono(.footnote))
                 .foregroundStyle(CoastTheme.muted)
+            HStack(spacing: 12) {
+                Button(store.preferences.useCurrentLocation ? "Using current location" : "Use current location") {
+                    store.setUseCurrentLocation(!store.preferences.useCurrentLocation)
+                }
+                if store.preferences.useCurrentLocation {
+                    Button("Saved spots") { store.setUseCurrentLocation(false) }
+                }
+            }
+            .font(.coastMono(.caption, weight: .semibold))
+            .foregroundStyle(CoastTheme.accent)
+            if let locationMessage = store.locationMessage {
+                Text(locationMessage)
+                    .font(.coastMono(.caption2))
+                    .foregroundStyle(CoastTheme.gold)
+            }
             Text("When is worth going, from your spots and the conditions you said should line up.")
                 .font(.coastMono(.caption))
                 .foregroundStyle(CoastTheme.muted)
-            if case .sample = store.tideAvailability {
+            if store.siteKind == .coastal, case .sample = store.tideAvailability {
                 Text("Sample tides · add an ADMIRALTY key in Settings for live UK times")
                     .font(.coastMono(.caption))
                     .foregroundStyle(CoastTheme.gold)
             }
+            if store.siteKind == .inland {
+                Text("Inland spot · tide and marine sections are hidden")
+                    .font(.coastMono(.caption))
+                    .foregroundStyle(CoastTheme.muted)
+            }
+        }
+    }
+
+    private var stormStrip: some View {
+        CoastCard(title: "STORM") {
+            HStack {
+                Text(store.storm.phase.title)
+                    .font(.coastMono(.headline, weight: .bold))
+                    .foregroundStyle(store.storm.phase == .quiet ? CoastTheme.foreground : CoastTheme.gold)
+                Spacer()
+                ExplainerButton(term: .pressure)
+            }
+            Text(store.storm.summary)
+                .font(.coastMono(.caption))
+                .foregroundStyle(CoastTheme.muted)
+            HStack {
+                Text(store.storm.pressureHPa.map { String(format: "%.0f hPa", $0) } ?? "—")
+                Text(store.storm.pressureTrend.title)
+                if let gust = store.storm.gustMph {
+                    Text(String(format: "Gusts %.0f mph", gust))
+                }
+            }
+            .font(.coastMono(.caption, weight: .semibold))
+            .foregroundStyle(CoastTheme.foreground)
         }
     }
 
@@ -102,10 +151,15 @@ struct PlanningView: View {
                 .font(.coastMono(.footnote))
                 .foregroundStyle(CoastTheme.muted)
             HStack(spacing: 12) {
-                Text(window.tideState?.title ?? "Tide —")
-                Text(CoastFormat.metres(window.tideHeight))
+                if let tide = window.tideState {
+                    Text(tide.title)
+                    Text(CoastFormat.metres(window.tideHeight))
+                }
                 if let azimuth = window.sunAzimuth {
                     Text("Sun \(CoastMath.bearing(azimuth))")
+                }
+                if let storm = window.stormPhase, storm != .quiet {
+                    Text(storm.title)
                 }
             }
             .font(.coastMono(.caption, weight: .semibold))

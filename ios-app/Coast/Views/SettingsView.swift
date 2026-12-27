@@ -50,6 +50,31 @@ struct SettingsView: View {
                         .pickerStyle(.segmented)
                     }
 
+                    CoastCard(title: "WEEKEND MODE") {
+                        Toggle(isOn: weekendBinding) {
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text("Weekend alerts")
+                                    .font(.coastMono(.subheadline, weight: .semibold))
+                                    .foregroundStyle(CoastTheme.foreground)
+                                Text("From the chosen day, notify when Saturday or Sunday windows line up. Each window is notified once.")
+                                    .font(.coastMono(.caption2))
+                                    .foregroundStyle(CoastTheme.muted)
+                            }
+                        }
+                        .tint(CoastTheme.gold)
+                        if store.preferences.weekendMode {
+                            Picker("Start day", selection: weekendStartBinding) {
+                                ForEach(WeekendStartDay.allCases) { day in
+                                    Text(day.title).tag(day)
+                                }
+                            }
+                            .pickerStyle(.segmented)
+                            Text("Uses local notifications. iOS background refresh is best-effort without a server, so opening the app remains the reliable check.")
+                                .font(.coastMono(.caption2))
+                                .foregroundStyle(CoastTheme.muted)
+                        }
+                    }
+
                     CoastCard(title: "PREVIEW") {
                         Toggle(isOn: previewBinding) {
                             VStack(alignment: .leading, spacing: 4) {
@@ -65,7 +90,7 @@ struct SettingsView: View {
                     }
 
                     CoastCard(title: "DATA") {
-                        Text("Weather, marine and search come from Open-Meteo. Offshore currents are a coarse ~8 km model, not beach conditions or navigation guidance. Coast shows readings only.")
+                        Text("Weather, marine and search come from Open-Meteo. Offshore currents are a coarse ~8 km model, not beach conditions or navigation guidance. Coast/Field shows readings only.")
                             .font(.coastMono(.caption))
                             .foregroundStyle(CoastTheme.muted)
                     }
@@ -76,6 +101,10 @@ struct SettingsView: View {
             .background(CoastTheme.background.ignoresSafeArea())
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button(store.monochrome ? "Colour" : "B&W") { store.setMonochrome(!store.monochrome) }
+                        .font(.coastMono(.caption, weight: .bold))
+                }
                 ToolbarItem(placement: .principal) {
                     Text("SETTINGS")
                         .font(.coastMono(.headline, weight: .bold))
@@ -96,6 +125,20 @@ struct SettingsView: View {
         Binding(
             get: { store.preferences.previewMode },
             set: { store.setPreviewMode($0) }
+        )
+    }
+
+    private var weekendBinding: Binding<Bool> {
+        Binding(
+            get: { store.preferences.weekendMode },
+            set: { store.setWeekendMode($0) }
+        )
+    }
+
+    private var weekendStartBinding: Binding<WeekendStartDay> {
+        Binding(
+            get: { store.preferences.weekendStart },
+            set: { store.setWeekendStart($0) }
         )
     }
 }

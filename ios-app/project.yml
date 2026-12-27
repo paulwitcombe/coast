@@ -20,11 +20,21 @@ targets:
     platform: iOS
     sources:
       - path: Coast
+    info:
+      path: Coast/Info.plist
+      properties:
+        CFBundleDisplayName: Coast/Field
+        UIBackgroundModes:
+          - fetch
+        BGTaskSchedulerPermittedIdentifiers:
+          - uk.coast.app.refresh
+        NSLocationWhenInUseUsageDescription: Coast/Field uses your location to show light and weather for where you are standing.
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: uk.coast.app
         PRODUCT_NAME: Coast
-        INFOPLIST_KEY_CFBundleDisplayName: Coast
+        INFOPLIST_KEY_CFBundleDisplayName: Coast/Field
+        INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: Coast/Field uses your location to show light and weather for where you are standing.
         INFOPLIST_KEY_LSApplicationCategoryType: "public.app-category.weather"
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait

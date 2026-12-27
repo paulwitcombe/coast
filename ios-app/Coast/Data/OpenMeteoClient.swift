@@ -15,8 +15,8 @@ enum OpenMeteoClient {
         components.queryItems = [
             URLQueryItem(name: "latitude", value: String(location.latitude)),
             URLQueryItem(name: "longitude", value: String(location.longitude)),
-            URLQueryItem(name: "current", value: "temperature_2m,apparent_temperature,wind_speed_10m,wind_direction_10m,weather_code,cloud_cover"),
-            URLQueryItem(name: "hourly", value: "temperature_2m,wind_speed_10m,weather_code,cloud_cover"),
+            URLQueryItem(name: "current", value: "temperature_2m,apparent_temperature,wind_speed_10m,wind_direction_10m,weather_code,cloud_cover,pressure_msl,wind_gusts_10m,precipitation,cape,cloud_cover_low,cloud_cover_mid,cloud_cover_high"),
+            URLQueryItem(name: "hourly", value: "temperature_2m,wind_speed_10m,weather_code,cloud_cover,pressure_msl,wind_gusts_10m,precipitation,cape,cloud_cover_low,cloud_cover_mid,cloud_cover_high"),
             URLQueryItem(name: "wind_speed_unit", value: "mph"),
             URLQueryItem(name: "temperature_unit", value: "celsius"),
             URLQueryItem(name: "timeformat", value: "unixtime"),
@@ -53,7 +53,14 @@ enum OpenMeteoClient {
             windMph: ["mp/h", "mph"].contains(units["wind_speed_10m"] as? String ?? "") ? number(current["wind_speed_10m"]) : nil,
             windDirection: number(current["wind_direction_10m"]),
             weatherCode: int(current["weather_code"]),
-            cloudCover: number(current["cloud_cover"])
+            cloudCover: number(current["cloud_cover"]),
+            pressureHPa: number(current["pressure_msl"]),
+            gustMph: ["mp/h", "mph"].contains(units["wind_gusts_10m"] as? String ?? "") ? number(current["wind_gusts_10m"]) : number(current["wind_gusts_10m"]),
+            precipitationMm: number(current["precipitation"]),
+            cape: number(current["cape"]),
+            cloudLow: number(current["cloud_cover_low"]),
+            cloudMid: number(current["cloud_cover_mid"]),
+            cloudHigh: number(current["cloud_cover_high"])
         )
         var hourly: [HourlyWeather] = []
         if let hours = json["hourly"] as? [String: Any], let times = hours["time"] as? [Any] {
@@ -61,6 +68,13 @@ enum OpenMeteoClient {
             let winds = hours["wind_speed_10m"] as? [Any] ?? []
             let clouds = hours["cloud_cover"] as? [Any] ?? []
             let codes = hours["weather_code"] as? [Any] ?? []
+            let pressures = hours["pressure_msl"] as? [Any] ?? []
+            let gusts = hours["wind_gusts_10m"] as? [Any] ?? []
+            let precip = hours["precipitation"] as? [Any] ?? []
+            let capes = hours["cape"] as? [Any] ?? []
+            let lows = hours["cloud_cover_low"] as? [Any] ?? []
+            let mids = hours["cloud_cover_mid"] as? [Any] ?? []
+            let highs = hours["cloud_cover_high"] as? [Any] ?? []
             for (index, stamp) in times.enumerated() {
                 guard let time = number(stamp) else { continue }
                 hourly.append(HourlyWeather(
@@ -68,7 +82,14 @@ enum OpenMeteoClient {
                     temperatureC: index < temps.count ? number(temps[index]) : nil,
                     windMph: index < winds.count ? number(winds[index]) : nil,
                     cloudCover: index < clouds.count ? number(clouds[index]) : nil,
-                    weatherCode: index < codes.count ? int(codes[index]) : nil
+                    weatherCode: index < codes.count ? int(codes[index]) : nil,
+                    pressureHPa: index < pressures.count ? number(pressures[index]) : nil,
+                    gustMph: index < gusts.count ? number(gusts[index]) : nil,
+                    precipitationMm: index < precip.count ? number(precip[index]) : nil,
+                    cape: index < capes.count ? number(capes[index]) : nil,
+                    cloudLow: index < lows.count ? number(lows[index]) : nil,
+                    cloudMid: index < mids.count ? number(mids[index]) : nil,
+                    cloudHigh: index < highs.count ? number(highs[index]) : nil
                 ))
             }
         }
